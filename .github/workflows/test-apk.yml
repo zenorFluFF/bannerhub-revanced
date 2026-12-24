@@ -1,0 +1,63 @@
+name: Build Normal test APK
+on:
+  push:
+    branches: [apk-build-e19e36a]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Download patch bundle for e19e36a
+        uses: actions/download-artifact@v7
+        with:
+          name: shared
+          path: shared
+          repository: zenorFluFF/bannerhub-revanced
+          run-id: 51533947625
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Patch Normal APK
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          java -jar shared/revanced-cli.jar patch shared/GameHub_7.0.0.apk \
+            --patches shared/patches.rvp \
+            --bypass-verification \
+            -d 'Strip cloud gaming' \
+            -e 'Change package name' \
+              -O 'packageName="banner.hub"' \
+              -O 'updatePermissions=true' \
+              -O 'updateProviders=true' \
+            -e 'Change app name' -O 'appName="BannerHub v7"' \
+            --out out/BannerHub-V7-1.0.0-700-stock-login-Patched-Normal.apk
+      - name: Sign and verify test APK
+        run: |
+          set -euo pipefail
+          signing_dir="$(mktemp -d)"
+          trap 'rm -rf -- "$signing_dir"' EXIT
+          umask 077
+          export SIGNING_PASSWORD="$(openssl rand -hex 32)"
+          echo "::add-mask::$SIGNING_PASSWORD"
+          keytool -genkeypair -storetype PKCS12 -keystore "$signing_dir/test.p12" \
+            -storepass:env SIGNING_PASSWORD -keypass:env SIGNING_PASSWORD \
+            -alias bannerhub-test -keyalg RSA -keysize 2048 -validity 3650 \
+            -dname 'CN=BannerHub Test Build' -noprompt
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          apk=out/BannerHub-V7-1.0.0-700-stock-login-Patched-Normal.apk
+          "$apksigner" sign --ks "$signing_dir/test.p12" --ks-key-alias bannerhub-test \
+            --ks-pass env:SIGNING_PASSWORD --key-pass env:SIGNING_PASSWORD \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --v4-signing-enabled false "$apk"
+          "$apksigner" verify --print-certs "$apk"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: apk-Normal
+          path: out/*.apk
+          retention-days: 14
