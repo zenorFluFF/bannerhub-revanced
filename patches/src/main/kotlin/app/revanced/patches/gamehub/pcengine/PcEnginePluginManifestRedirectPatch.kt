@@ -6,6 +6,7 @@ import app.revanced.patcher.firstMethod
 import app.revanced.patcher.patch.bytecodePatch
 import app.revanced.patches.gamehub.GAMEHUB_PACKAGE
 import app.revanced.patches.gamehub.GAMEHUB_VERSION
+import app.revanced.patches.gamehub.misc.extension.sharedGamehubExtensionPatch
 import app.revanced.util.getReference
 import app.revanced.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
@@ -121,6 +122,7 @@ val pcEnginePluginManifestRedirectPatch = bytecodePatch(
         "Anchored on the endpoint path literal, which is globally unique in the APK.",
 ) {
     compatibleWith(GAMEHUB_PACKAGE(GAMEHUB_VERSION))
+    dependsOn(sharedGamehubExtensionPatch)
 
     apply {
         firstMethod {

@@ -70,9 +70,8 @@ val disableNumberAuthPatch = bytecodePatch(
         "site for libpns-*-alijtca_plus.so to a no-op, then strips the native " +
         "lib. Dead weight under BannerHub's login bypass and an identity / " +
         "anti-tamper fingerprint surface. ~0.5 MB APK reduction.",
-    // Ported to gamehub-607-build as privacy hardening (applies by default on the
-    // full build; was opt-in `use = false` on the Lite-variant branch).
-    use = true,
+    // Preserve carrier login in builds that use stock GameHub sign-in.
+    use = false,
 ) {
     compatibleWith(GAMEHUB_PACKAGE(GAMEHUB_VERSION))
     dependsOn(stripNumberAuthSoPatch)

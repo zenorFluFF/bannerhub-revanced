@@ -30,6 +30,8 @@
 
 ---
 
+> [**Вариант этого форка со штатным входом GameHub**](docs/stock-gamehub-login.md) сохраняет PC Engine BannerHub. Разделы ниже описывают исходный проект. Для сборки форка используется свой ключ подписи.
+
 > ## ⚠️ Beta — please install separately
 >
 > **BannerHub v7 is still a beta.** It is built on XiaoJi GameHub 7.0.0 and has been tested on few devices so far.

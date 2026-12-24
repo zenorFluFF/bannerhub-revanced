@@ -34,6 +34,7 @@ val redirectGinGatewayPatch = bytecodePatch(
         "(community, task mall, feature flags, Steam accelerator rules, public config, " +
         "presence socket) to the BannerHub Worker, which signs them with a generic identity " +
         "or blocks them, so XiaoJi never sees the user's IP or device details.",
+    use = false,
 ) {
     compatibleWith(GAMEHUB_PACKAGE(GAMEHUB_VERSION))
     dependsOn(sharedGamehubExtensionPatch)

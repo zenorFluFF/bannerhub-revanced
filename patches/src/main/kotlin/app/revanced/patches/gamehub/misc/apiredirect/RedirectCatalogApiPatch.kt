@@ -87,6 +87,7 @@ val redirectCatalogApiPatch = bytecodePatch(
         "the analytics hosts (landscape-api-*-*.vgabc.com/events), the clientapi host " +
         "(clientgsw.vgabc.com), and the component CDN (zlyer-cdn-comps-en.bigeyes.com) are " +
         "intentionally left untouched.",
+    use = false,
 ) {
     compatibleWith(GAMEHUB_PACKAGE(GAMEHUB_VERSION))
     dependsOn(sharedGamehubExtensionPatch)

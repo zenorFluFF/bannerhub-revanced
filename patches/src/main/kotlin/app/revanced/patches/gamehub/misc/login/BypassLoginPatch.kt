@@ -349,6 +349,7 @@ private const val GUEST_COPY_MASK = -3L
 val bypassLoginPatch = bytecodePatch(
     name = "Bypass login",
     description = "Bypasses the login requirement by replacing the auth-session StateFlow getters with synthetic always-true / always-non-null values, plus short-circuiting the navigator gates and the navigation interceptor.",
+    use = false,
 ) {
     compatibleWith(GAMEHUB_PACKAGE(GAMEHUB_VERSION))
     // This patch injects calls into our extension (FakeStateFlow, FakeAuthToken,

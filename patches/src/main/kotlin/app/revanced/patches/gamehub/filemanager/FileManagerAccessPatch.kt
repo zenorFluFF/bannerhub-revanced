@@ -19,6 +19,7 @@ val fileManagerAccessPatch = resourcePatch(
     name = "File manager access",
     description = "Adds a DocumentsProvider so that MT File Manager and other Storage Access " +
         "Framework clients can browse the app's internal storage directories.",
+    use = false,
 ) {
     compatibleWith(GAMEHUB_PACKAGE(GAMEHUB_VERSION))
     dependsOn(sharedGamehubExtensionPatch, changePackageNamePatch)
